@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<title>UpNext</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<script src="script.js"></script>
+
+<body>
+    <header>
+
+<h1>UpNext</h1>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="admin.html">Admin</a>
+<a href="login.html">Login</a>
+
+</nav>
+
+</header>
+
+<header>
+
+<h2>UpNext</h2>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Events</a>
+<a href="#">Hackathons</a>
+<a href="#">Internships</a>
+<a href="admin.html">Admin</a>
+<button onclick="toggleDarkMode()">Dark Mode</button>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>Discover Your Next Opportunity</h1>
+
+<p>Find college events, hackathons and internships in one place.</p>
+
+<button>Explore Events</button>
+
+</section>
+<section class="search-section">
+
+<h2>Search Events</h2>
+
+<input type="text" id="searchInput" placeholder="Search events...">
+
+<select id="categoryFilter" onchange="filterEvents()">
+
+<option value="all">All Events</option>
+<option value="hackathon">Hackathon</option>
+<option value="workshop">Workshop</option>
+
+</select>
+</section>
+<section class="events">
+
+<h2>Upcoming Events</h2>
+
+<div class="event-container">
+<div class="event-card">
+
+<h3>Web Development Workshop</h3>
+
+<p>Date: May 25</p>
+
+<button onclick="openForm('Web Development Workshop')">Register</button>
+
+</div>
+<div class="event-card">
+
+<h3>AI Hackathon</h3>
+
+<p>Date: May 25</p>
+
+<button onclick="openForm('AI Hackathon')">Register</button>
+
+</div>
+<div class="event-card">
+
+<h3>Startup Event</h3>
+
+<p>Date: May 25</p>
+
+<button onclick="openForm('Startup Event')">Register</button>
+
+</div>
+
+
+
+</div>
+
+</section>
+<script src="script.js"></script>
+
+<div id="registrationForm" style="display:none; position:fixed; top:30%; left:40%; background:white; padding:20px; border:1px solid #ccc;">
+
+<h3 id="eventTitle"></h3>
+
+<input type="text" id="studentName" placeholder="Your Name"><br><br>
+
+<button onclick="submitRegistration()">Submit</button>
+
+<button onclick="closeForm()">Close</button>
+
+</div>
+<div id="registrationForm" class="form-popup">
+
+<h2 id="eventName"></h2>
+
+<input type="text" id="studentName" placeholder="Your Name">
+
+<input type="email" id="studentEmail" placeholder="Your Email">
+
+<button onclick="submitRegistration()">Submit</button>
+
+<button onclick="closeForm()">Close</button>
+
+</div>
+</body>
+
+</html>
+<section class="hackathons">
+
+<h2>Hackathons</h2>
+
+<div class="hackathon-container">
+
+<div class="hackathon-card">
+<h3>National Coding Hackathon</h3>
+<p>Build innovative tech solutions</p>
+
+<a href="https://www.google.com" target="_blank">
+<button>Join Hackathon</button>
+</a>
+
+</div>
+
+<div class="hackathon-card">
+<h3>AI Innovation Challenge</h3>
+<p>Create AI based projects</p>
+
+<a href="https://www.google.com" target="_blank">
+<button>Join Hackathon</button>
+</a>
+
+</div>
+
+</div>
+
+</section>
+<section class="internships">
+
+<h2>Internship Opportunities</h2>
+
+<div class="internship-container">
+
+<div class="internship-card">
+<h3>Web Developer Internship</h3>
+<p>Gain real world experience</p>
+
+<a href="https://www.google.com" target="_blank">
+<button>Apply Now</button>
+</a>
+
+</div>
+
+<div class="internship-card">
+<h3>Data Analyst Internship</h3>
+<p>Work with real datasets</p>
+
+<a href="https://www.google.com" target="_blank">
+<button>Apply Now</button>
+</a>
+
+</div>
+
+</div>
+
+</section>
+<footer>
+
+<p>© 2026 UpNext Platform</p>
+<p>College Events | Hackathons | Internships</p>
+
+</footer>
+<h2>Leaderboard</h2>
+
+<ol id="leaderboard">
+
+<li>Team Alpha - 95 points</li>
+<li>Team Innovators - 90 points</li>
+<li>Team Coders - 85 points</li>
+
+</ol>
